@@ -49,9 +49,9 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="font-poster font-extrabold text-[12vw] sm:text-[10vw] md:text-[8vw] lg:text-[7vw] leading-none uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-600 select-none cursor-default"
+          className="font-poster font-extrabold text-[15vw] sm:text-[10vw] md:text-[8vw] lg:text-[7vw] leading-none uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-600 select-none cursor-default"
         >
-          NUEL<span className="text-stroke-neon hover:text-stroke-neon transition-all">VISUALS</span>
+          NUEL<br className="sm:hidden" /><span className="text-stroke-neon hover:text-stroke-neon transition-all">VISUALS</span>
         </motion.h1>
 
         {/* Tagline */}
@@ -59,7 +59,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="font-tech text-neon-green text-sm sm:text-base md:text-lg lg:text-xl font-medium tracking-[0.25em] uppercase mt-6 mb-4"
+          className="font-tech text-neon-green text-[10px] xs:text-xs sm:text-base md:text-lg lg:text-xl font-medium tracking-[0.12em] sm:tracking-[0.25em] uppercase mt-6 mb-4 px-2"
         >
           Video Editor & Graphic Designer
         </motion.p>
@@ -69,7 +69,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-zinc-400 text-sm sm:text-base max-w-lg mb-10 leading-relaxed font-light"
+          className="text-zinc-400 text-xs sm:text-base max-w-xs sm:max-w-lg mb-10 leading-relaxed font-light px-4"
         >
           "Turning raw footage and blank canvases into stories people remember."
         </motion.p>
@@ -79,11 +79,11 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-sm sm:max-w-none"
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-xs sm:max-w-none px-4"
         >
           <button
             onClick={() => handleScroll("work")}
-            className="w-full sm:w-auto px-8 py-4 bg-neon-green text-black font-semibold uppercase tracking-wider rounded-xl hover:shadow-[0_0_25px_rgba(57,255,20,0.5)] hover:bg-neon-green/90 transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
+            className="w-full sm:w-auto px-8 py-4 bg-neon-green text-black font-semibold uppercase tracking-wider rounded-xl hover:shadow-[0_0_25px_rgba(57,255,20,0.5)] hover:bg-neon-green/90 transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer text-sm sm:text-base"
           >
             View My Work
             <svg
@@ -98,7 +98,7 @@ export default function Hero() {
           </button>
           <button
             onClick={() => handleScroll("contact")}
-            className="w-full sm:w-auto px-8 py-4 bg-transparent text-white font-semibold uppercase tracking-wider rounded-xl border border-white/10 hover:border-neon-green/30 hover:bg-white/5 transition-all duration-300 cursor-pointer"
+            className="w-full sm:w-auto px-8 py-4 bg-transparent text-white font-semibold uppercase tracking-wider rounded-xl border border-white/10 hover:border-neon-green/30 hover:bg-white/5 transition-all duration-300 cursor-pointer text-sm sm:text-base"
           >
             Get In Touch
           </button>

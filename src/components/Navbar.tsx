@@ -123,39 +123,35 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="absolute top-full left-0 right-0 bg-[#0a0a0a]/95 backdrop-blur-lg border-b border-white/5 overflow-hidden flex flex-col shadow-2xl py-6 px-6 gap-5 md:hidden"
+      <div
+        className={`absolute top-full left-0 right-0 bg-[#0a0a0a]/95 backdrop-blur-lg border-b border-white/5 flex flex-col shadow-2xl py-6 px-6 gap-5 md:hidden transition-all duration-300 ease-out origin-top ${
+          mobileMenuOpen
+            ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+            : "opacity-0 -translate-y-4 scale-95 pointer-events-none"
+        }`}
+      >
+        {navLinks.map((link) => (
+          <a
+            key={link.name}
+            href={link.href}
+            onClick={(e) => handleNavClick(e, link.href)}
+            className={`font-semibold text-base uppercase tracking-wider py-2 border-b border-white/5 ${
+              activeSection === link.href.replace("#", "")
+                ? "text-neon-green"
+                : "text-zinc-400"
+            }`}
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className={`font-semibold text-base uppercase tracking-wider py-2 border-b border-white/5 ${
-                  activeSection === link.href.replace("#", "")
-                    ? "text-neon-green"
-                    : "text-zinc-400"
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "#contact")}
-              className="w-full text-center py-3 bg-neon-green text-black font-bold uppercase tracking-wider rounded-lg hover:shadow-[0_0_15px_#39FF14] transition-all"
-            >
-              Hire Me
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {link.name}
+          </a>
+        ))}
+        <a
+          href="#contact"
+          onClick={(e) => handleNavClick(e, "#contact")}
+          className="w-full text-center py-3 bg-neon-green text-black font-bold uppercase tracking-wider rounded-lg hover:shadow-[0_0_15px_#39FF14] transition-all cursor-pointer"
+        >
+          Hire Me
+        </a>
+      </div>
     </header>
   );
 }
