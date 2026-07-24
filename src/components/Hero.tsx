@@ -49,9 +49,9 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="font-poster font-extrabold text-[15vw] sm:text-[10vw] md:text-[8vw] lg:text-[7vw] leading-none uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-600 select-none cursor-default"
+          className="font-poster font-extrabold text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-zinc-600 select-none cursor-default"
         >
-          NUEL<br className="sm:hidden" /><span className="text-stroke-neon hover:text-stroke-neon transition-all">VISUALS</span>
+          NUEL<span className="text-stroke-neon hover:text-stroke-neon transition-all">VISUALS</span>
         </motion.h1>
 
         {/* Tagline */}
